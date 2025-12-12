@@ -1,0 +1,379 @@
+<!--
+  Portfolio Template (Single HTML file)
+  - Fulfills assignment requirements (Semantic HTML5, responsive pure CSS with variables, media queries)
+  - How to use: save this file as `index.html`, push to a public GitHub repo and enable GitHub Pages from the `main` branch -> Settings -> Pages.
+  - README guidance (include in your repo README.md):
+      Project: Personal Portfolio
+      Tech: HTML5, CSS3 (Flexbox & Grid), Vanilla JavaScript
+      Deployment: GitHub Pages (index.html at repo root)
+  - Notes: Replace placeholder images and links with your real screenshots/profile image and project URLs.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Portfolio of an aspiring web developer. Includes hero, about, skills, projects, and contact sections." />
+
+  <!-- Fonts (optional) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Styles (Pure CSS approach). Uses CSS variables and media queries. -->
+  <style>
+    /* ======================
+       :root — CSS variables
+       ====================== */
+    :root{
+      --bg: #0f1724; /* dark blue-gray */
+      --card: #0b1220;
+      --muted: #94a3b8;
+      --accent: #7c3aed; /* violet */
+      --accent-2: #06b6d4; /* teal */
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+      --max-width: 1100px;
+      --ff: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    /* ==================
+       Global Reset
+       ================== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      background:linear-gradient(180deg, var(--bg), #071021);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    /* ==================
+       Layout container
+       ================== */
+    .container{
+      width:clamp(320px, 92%, var(--max-width));
+      margin:0 auto;
+      padding:2rem 0;
+    }
+
+    /* ==================
+       Header & Nav
+       ================== */
+    header{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter: blur(6px);
+      background:linear-gradient(180deg, rgba(11,17,26,0.55), rgba(11,17,26,0.25));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+    }
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:1rem;max-width:var(--max-width);margin:0 auto;padding:0.75rem 1rem;
+    }
+    .brand{display:flex;gap:.75rem;align-items:center}
+    .brand h1{font-size:1.05rem;margin:0}
+    nav ul{display:flex;gap:1rem;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{padding:.4rem .6rem;border-radius:10px;font-weight:600}
+    nav a:hover{background:var(--glass)}
+
+    /* Hamburger (mobile) */
+    .hamburger{display:none;background:none;border:0;color:inherit}
+
+    /* ==================
+       Hero
+       ================== */
+    .hero{
+      padding:4rem 0 3rem;
+      display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:2rem;border-radius:var(--radius);box-shadow:0 6px 30px rgba(2,6,23,0.6);
+    }
+    .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.05em}
+    .hero h2{font-size:2rem;margin:.4rem 0}
+    .hero p.lead{color:var(--muted);margin-bottom:1.25rem}
+
+    .cta-row{display:flex;gap:1rem;align-items:center}
+    .btn{padding:.75rem 1rem;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Profile card */
+    .profile-card{padding:1rem;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:flex;flex-direction:column;align-items:center;gap:.75rem}
+    .profile-card img{width:100%;max-width:260px;border-radius:12px;object-fit:cover;border:3px solid rgba(255,255,255,0.03)}
+    .profile-card h3{margin:.25rem 0 0;font-size:1.15rem}
+    .profile-card p{color:var(--muted);margin:0}
+
+    /* ==================
+       Sections
+       ================== */
+    section{margin-top:2.5rem}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .section-head h3{margin:0}
+
+    /* Skills — use grid */
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1rem}
+    .skill{background:var(--card);padding:1rem;border-radius:10px}
+    .skill .meta{display:flex;justify-content:space-between;align-items:center}
+    .progress{height:10px;background:rgba(255,255,255,0.05);border-radius:999px;margin-top:.5rem;overflow:hidden}
+    .progress > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+    /* Projects grid */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+    .project-card{background:var(--card);padding:1rem;border-radius:12px;display:flex;flex-direction:column;gap:.6rem}
+    .project-card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .project-links{display:flex;gap:.5rem;margin-top:auto}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:1rem}
+    form{background:var(--card);padding:1rem;border-radius:12px;display:flex;flex-direction:column;gap:.5rem}
+    label{font-size:.9rem;color:var(--muted)}
+    input,textarea{padding:.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    .socials{display:flex;gap:.5rem;flex-wrap:wrap}
+
+    footer{padding:1.5rem 0;color:var(--muted);text-align:center;margin-top:2rem}
+
+    /* ==================
+       Responsive breakpoints
+       ================== */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .skills-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .nav-inner{padding:0.5rem 0.75rem}
+      .hamburger{display:block}
+      nav ul{display:none;position:absolute;right:1rem;top:64px;background:rgba(6,8,15,0.95);padding:1rem;border-radius:10px;min-width:160px;flex-direction:column}
+      nav ul.show{display:flex}
+      .projects{grid-template-columns:1fr}
+      .hero h2{font-size:1.4rem}
+      .profile-card img{max-width:200px}
+    }
+
+    /* Small accessibility focus styles */
+    a:focus, button:focus, input:focus, textarea:focus{outline:3px solid rgba(124,58,237,0.2);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header role="banner">
+    <div class="nav-inner">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g)"/></svg>
+        <div>
+          <h1 class="sr-only">JEWEL ELAIZA</h1>
+          <div style="font-weight:800">FERNADNEZ</div>
+          <div style="font-size:.78rem;color:var(--muted);margin-top:-3px">Aspiring Web Developer</div>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Primary navigation">
+        <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+        <ul id="navlist">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="container">
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-card">
+          <p class="eyebrow">Hello — I build things on the web</p>
+          <h2 id="hero-title">Hi, I’m <strong>Jewel Elaiza</strong>. Aspiring Web Developer.</h2>
+          <p class="lead">I create responsive, accessible websites using modern HTML, CSS, and JavaScript. I love turning ideas into clean, functional user experiences.</p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">View My Work</a>
+            <a class="btn btn-ghost" href="#contact">Contact Me</a>
+          </div>
+
+          <!-- quick highlights -->
+          <div style="margin-top:1.25rem;display:flex;gap:1rem;flex-wrap:wrap">
+            <div style="background:var(--card);padding:.5rem 0.75rem;border-radius:8px">
+              <div style="font-weight:700">2+ Projects</div>
+              <div style="color:var(--muted);font-size:.85rem">Completed coursework & practice</div>
+            </div>
+            <div style="background:var(--card);padding:.5rem 0.75rem;border-radius:8px">
+              <div style="font-weight:700">HTML • CSS • JS</div>
+              <div style="color:var(--muted);font-size:.85rem">Front-end focus</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROFILE CARD -->
+        <aside class="profile-card" aria-labelledby="profile-name">
+          <!-- Replace the src with your real photo. Using a placeholder for now. -->
+          <img src="https://wallpapers.com/images/file/cute-anime-profile-pictures-xnm6gkugc4cysgvf.jpg" alt="Profile photo of Jewel Elaiza">
+          <h3 id="profile-name">Jewel Elaiza</h3>
+          <p>Grade/Section • School</p>
+          <p style="color:var(--muted);text-align:center;font-size:.95rem">I enjoy building small apps and learning new web technologies. Currently exploring accessible UI components.</p>
+        </aside>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" aria-labelledby="about-head">
+        <div class="section-head">
+          <h3 id="about-head">About Me</h3>
+        </div>
+        <article style="margin-top:1rem;background:var(--card);padding:1rem;border-radius:12px">
+          <p style="color:var(--muted);margin:0 0 0.75rem">Professional biography</p>
+          <p>I am a student interested in web development and design. I have experience working on class assignments that involve building websites, making responsive layouts, and practicing HTML/CSS/JavaScript. I enjoy problem solving and learning frameworks and tools that help me make projects faster and more maintainable.</p>
+        </article>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" aria-labelledby="skills-head">
+        <div class="section-head">
+          <h3 id="skills-head">Skills</h3>
+        </div>
+        <div class="skills-grid">
+          <div class="skill">
+            <div class="meta"><strong>HTML5</strong><span>90%</span></div>
+            <div class="progress" aria-hidden="true"><span style="width:90%"></span></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><strong>CSS3</strong><span>85%</span></div>
+            <div class="progress" aria-hidden="true"><span style="width:85%"></span></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><strong>JavaScript</strong><span>70%</span></div>
+            <div class="progress" aria-hidden="true"><span style="width:70%"></span></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><strong>Python</strong><span>60%</span></div>
+            <div class="progress" aria-hidden="true"><span style="width:60%"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" aria-labelledby="projects-head">
+        <div class="section-head">
+          <h3 id="projects-head">Projects</h3>
+        </div>
+        <p style="color:var(--muted);margin-top:.5rem">Below are sample projects — replace these with your assignment screenshots and links.</p>
+        <div class="projects">
+          <!-- Project 1 -->
+          <article class="project-card">
+            <img src="https://tse3.mm.bing.net/th/id/OIP._wN0KMxbe6kGLB2KQPDgdQHaFj?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Screenshot of Project 1">
+            <h4>Anime 1</h4>
+            <p style="color:var(--muted);margin:0">Short description: The rain fell gently over the quiet lakeside, each droplet creating tiny ripples that danced across the water. Under a clear umbrella, a young student stood still, gazing at the horizon where the last traces of daylight faded into the deep blue of night.</p>
+            <div class="project-links">
+              <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">View Demo</a>
+              <a class="btn" style="background:transparent;border:1px solid rgba(255,255,255,0.06)" href="#" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.1_waA3OjH5SSdViiyRUghQHaHa?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Screenshot of Project 2">
+            <h4>Anime 2</h4>
+            <p style="color:var(--muted);margin:0">Short description: In a quiet village where the night sky shimmered with colors unseen in the day, there lived a young traveler named Liora. She carried with her a small lantern that glowed with a soft, ever-changing light.</p>
+            <div class="project-links">
+              <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">View Demo</a>
+              <a class="btn" style="background:transparent;border:1px solid rgba(255,255,255,0.06)" href="#" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <img src="https://wallpapers.com/images/hd/anime-girl-profile-in-yukata-uc9mq57gn377bejw.jpg" alt="Screenshot of Project 3">
+            <h4>Anime 3</h4>
+            <p style="color:var(--muted);margin:0">Short description: Aika stood at the edge of the old wooden bridge, her white yukata patterned with crimson blossoms swaying gently in the night breeze. The festival lanterns in the distance flickered like tiny stars, but her gaze was fixed on the dark river below.</p>
+            <div class="project-links">
+              <a class="btn btn-ghost" href="#" target="_blank" rel="noopener">View Demo</a>
+              <a class="btn" style="background:transparent;border:1px solid rgba(255,255,255,0.06)" href="#" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" aria-labelledby="contact-head">
+        <div class="section-head">
+          <h3 id="contact-head">Contact</h3>
+        </div>
+        <div class="contact-grid" style="margin-top:1rem">
+          <!-- Visual-only contact form - replace action with Formspree or similar to make functional -->
+          <form aria-label="Contact form" onsubmit="event.preventDefault();alert('This form is a demo. Replace the form action to send messages.')">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" required>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" rows="5" placeholder="Write your message here" required></textarea>
+
+            <div style="display:flex;gap:.5rem;align-items:center">
+              <button class="btn btn-primary" type="submit">Send Message</button>
+              <button class="btn btn-ghost" type="reset">Reset</button>
+            </div>
+          </form>
+
+          <aside style="background:var(--card);padding:1rem;border-radius:12px">
+            <h4>Get in touch</h4>
+            <p style="color:var(--muted)">You can also reach me via:</p>
+            <div class="socials">
+              <a href="#" aria-label="Link to GitHub">GitHub</a>
+              <a href="#" aria-label="Link to LinkedIn">LinkedIn</a>
+              <a href="#" aria-label="Link to Email">Email</a>
+            </div>
+
+            <hr style="margin:1rem 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+            <p style="color:var(--muted);font-size:.9rem">Tip: For Formspree, set the form <code>action</code> attribute to your Formspree URL and method="POST" to make the form functional without backend code.</p>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        <div>© <span id="year"></span> Jewel Elaiza • Built with HTML & CSS</div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Small JS: mobile nav toggle + dynamic year -->
+  <script>
+    // Mobile nav toggle
+    const btn = document.getElementById('hamburger');
+    const nav = document.getElementById('navlist');
+    btn.addEventListener('click', ()=>{
+      nav.classList.toggle('show');
+      const expanded = btn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true';
+      btn.setAttribute('aria-expanded', expanded);
+    });
+
+    // Insert current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+          // close mobile nav when link clicked
+          if(nav.classList.contains('show')) nav.classList.remove('show');
+        }
+      })
+    })
+  </script>
+</body>
+</html>
